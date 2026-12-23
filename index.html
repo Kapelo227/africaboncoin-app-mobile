@@ -1,13 +1,563 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://kapelo227.github.io/nigerboncoin/">
-  <title>AfricaBonCoin</title>
-  <script>window.location.replace('https://kapelo227.github.io/nigerboncoin/');</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 AfricaBonCoin - App Mobile</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ea580c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AfricaBonCoin">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16x16.png">
+    
+    <!-- Meta tags pour PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="AfricaBonCoin">
+    <meta name="msapplication-TileColor" content="#ea580c">
+    <meta name="msapplication-TileImage" content="icons/icon-144x144.png">
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <p>Redirection vers <a href="https://kapelo227.github.io/nigerboncoin/">AfricaBonCoin</a>…</p>
+    <div class="mobile-app">
+        <!-- Header Mobile -->
+        <header class="mobile-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+                    <div class="logo-section">
+                        <h1>🌍 AfricaBonCoin</h1>
+                        <p>Toute l'Afrique</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn">🔔</button>
+                    <button class="icon-btn">👤</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenu Principal -->
+        <main class="main-content">
+            <!-- Écran d'accueil -->
+            <div id="accueil-screen" class="screen active">
+                <!-- Barre de recherche -->
+                <div class="search-section">
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Rechercher une annonce..." class="search-input">
+                    </div>
+                    <div class="search-filters">
+                        <select class="country-select">
+                            <option value="">Tous les pays</option>
+                            <option value="senegal">🇸🇳 Sénégal</option>
+                            <option value="cote-ivoire">🇨🇮 Côte d'Ivoire</option>
+                            <option value="mali">🇲🇱 Mali</option>
+                            <option value="nigeria">🇳🇬 Nigeria</option>
+                            <option value="ghana">🇬🇭 Ghana</option>
+                            <option value="maroc">🇲🇦 Maroc</option>
+                            <option value="egypte">🇪🇬 Égypte</option>
+                            <option value="kenya">🇰🇪 Kenya</option>
+                            <option value="afrique-sud">🇿🇦 Afrique du Sud</option>
+                            <option value="cameroun">🇨🇲 Cameroun</option>
+                        </select>
+                        <button class="filter-btn">🔍</button>
+                    </div>
+                </div>
+
+                <!-- Statistiques rapides -->
+                <div class="quick-stats">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">54</div>
+                            <div class="stat-label">Pays</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">50K+</div>
+                            <div class="stat-label">Annonces</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">25K+</div>
+                            <div class="stat-label">Utilisateurs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catégories -->
+                <div class="categories-section">
+                    <h2>Catégories populaires</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" data-category="vehicules">
+                            <div class="category-icon vehicules">🚗</div>
+                            <div class="category-info">
+                                <div class="category-name">Véhicules</div>
+                                <div class="category-count">12.3K annonces</div>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="immobilier">
+                            <div class="category-icon immobilier">🏠</div>
+                            <div class="category-info">
+                                <div class="category-name">Immobilier</div>
+                                <div class="category-count">8.5K annonces</div>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="electronique">
+                            <div class="category-icon electronique">📱</div>
+                            <div class="category-info">
+                                <div class="category-name">Électronique</div>
+                                <div class="category-count">21.4K annonces</div>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="mode">
+                            <div class="category-icon mode">👗</div>
+                            <div class="category-info">
+                                <div class="category-name">Mode</div>
+                                <div class="category-count">9.8K annonces</div>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="maison">
+                            <div class="category-icon maison">🛋️</div>
+                            <div class="category-info">
+                                <div class="category-name">Maison</div>
+                                <div class="category-count">6.5K annonces</div>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="emploi">
+                            <div class="category-icon emploi">💼</div>
+                            <div class="category-info">
+                                <div class="category-name">Emploi</div>
+                                <div class="category-count">4.3K annonces</div>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="agriculture">
+                            <div class="category-icon agriculture">🌾</div>
+                            <div class="category-info">
+                                <div class="category-name">Agriculture</div>
+                                <div class="category-count">7.8K annonces</div>
+                            </div>
+                        </div>
+                        <div class="category-card" data-category="artisanat">
+                            <div class="category-icon artisanat">🎨</div>
+                            <div class="category-info">
+                                <div class="category-name">Artisanat</div>
+                                <div class="category-count">3.4K annonces</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Annonces récentes -->
+                <div class="annonces-section">
+                    <div class="section-header">
+                        <h2>Annonces récentes</h2>
+                        <button class="filter-btn">🔍 Filtrer</button>
+                    </div>
+                    <div class="annonces-list">
+                        <!-- Annonce 1 -->
+                        <div class="annonce-card">
+                            <div class="annonce-image-container">
+                                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300&h=200&fit=crop" alt="iPhone 15 Pro Max" class="annonce-image">
+                                <button class="favorite-btn" onclick="toggleFavorite(this)">🤍</button>
+                                <div class="verified-badge">⭐ Vérifié</div>
+                            </div>
+                            <div class="annonce-content">
+                                <h3 class="annonce-title">iPhone 15 Pro Max neuf</h3>
+                                <div class="annonce-price">850,000 XOF</div>
+                                <div class="annonce-location">📍 Dakar, 🇸🇳 Sénégal</div>
+                                <div class="annonce-meta">
+                                    <span>Mamadou Diallo</span>
+                                    <span>2h</span>
+                                </div>
+                                <div class="annonce-stats">
+                                    <span>👁️ 156</span>
+                                    <span>❤️ 24</span>
+                                </div>
+                                <div class="annonce-actions">
+                                    <button class="btn-secondary">💬 Chat</button>
+                                    <button class="btn-secondary">📞 Appel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Annonce 2 -->
+                        <div class="annonce-card">
+                            <div class="annonce-image-container">
+                                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=300&h=200&fit=crop" alt="Appartement" class="annonce-image">
+                                <button class="favorite-btn" onclick="toggleFavorite(this)">🤍</button>
+                                <div class="verified-badge">⭐ Vérifié</div>
+                            </div>
+                            <div class="annonce-content">
+                                <h3 class="annonce-title">Appartement 3 pièces Cocody</h3>
+                                <div class="annonce-price">45,000,000 XOF</div>
+                                <div class="annonce-location">📍 Abidjan, 🇨🇮 Côte d'Ivoire</div>
+                                <div class="annonce-meta">
+                                    <span>Aya Kouassi</span>
+                                    <span>5h</span>
+                                </div>
+                                <div class="annonce-stats">
+                                    <span>👁️ 89</span>
+                                    <span>❤️ 18</span>
+                                </div>
+                                <div class="annonce-actions">
+                                    <button class="btn-secondary">💬 Chat</button>
+                                    <button class="btn-secondary">📞 Appel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Annonce 3 -->
+                        <div class="annonce-card">
+                            <div class="annonce-image-container">
+                                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop" alt="Masques Dogon" class="annonce-image">
+                                <button class="favorite-btn" onclick="toggleFavorite(this)">🤍</button>
+                            </div>
+                            <div class="annonce-content">
+                                <h3 class="annonce-title">Masques Dogon authentiques</h3>
+                                <div class="annonce-price">75,000 XOF</div>
+                                <div class="annonce-location">📍 Bamako, 🇲🇱 Mali</div>
+                                <div class="annonce-meta">
+                                    <span>Ibrahim Traoré</span>
+                                    <span>1j</span>
+                                </div>
+                                <div class="annonce-stats">
+                                    <span>👁️ 203</span>
+                                    <span>❤️ 31</span>
+                                </div>
+                                <div class="annonce-actions">
+                                    <button class="btn-secondary">💬 Chat</button>
+                                    <button class="btn-secondary">📞 Appel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Annonce 4 -->
+                        <div class="annonce-card">
+                            <div class="annonce-image-container">
+                                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=300&h=200&fit=crop" alt="Toyota Camry" class="annonce-image">
+                                <button class="favorite-btn" onclick="toggleFavorite(this)">🤍</button>
+                                <div class="verified-badge">⭐ Vérifié</div>
+                            </div>
+                            <div class="annonce-content">
+                                <h3 class="annonce-title">Toyota Camry 2020</h3>
+                                <div class="annonce-price">18,500,000 NGN</div>
+                                <div class="annonce-location">📍 Lagos, 🇳🇬 Nigeria</div>
+                                <div class="annonce-meta">
+                                    <span>Chinedu Okafor</span>
+                                    <span>3j</span>
+                                </div>
+                                <div class="annonce-stats">
+                                    <span>👁️ 67</span>
+                                    <span>❤️ 12</span>
+                                </div>
+                                <div class="annonce-actions">
+                                    <button class="btn-secondary">💬 Chat</button>
+                                    <button class="btn-secondary">📞 Appel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Autres écrans (cachés par défaut) -->
+            <div id="recherche-screen" class="screen">
+                <div class="screen-content">
+                    <h2>Recherche avancée</h2>
+                    <p>Fonctionnalité de recherche avancée à venir...</p>
+                </div>
+            </div>
+
+            <div id="publier-screen" class="screen">
+                <div class="screen-content">
+                    <h2>Publier une annonce</h2>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label>Titre de l'annonce</label>
+                            <input type="text" placeholder="Ex: iPhone 15 Pro Max neuf" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea placeholder="Décrivez votre article..." class="form-textarea"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Prix</label>
+                            <input type="number" placeholder="Ex: 850000" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Catégorie</label>
+                            <select class="form-select">
+                                <option value="">Sélectionnez une catégorie</option>
+                                <option value="vehicules">Véhicules</option>
+                                <option value="immobilier">Immobilier</option>
+                                <option value="electronique">Électronique</option>
+                                <option value="mode">Mode</option>
+                                <option value="maison">Maison</option>
+                                <option value="emploi">Emploi</option>
+                                <option value="agriculture">Agriculture</option>
+                                <option value="artisanat">Artisanat</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Pays</label>
+                                <select class="form-select">
+                                    <option value="">Pays</option>
+                                    <option value="senegal">🇸🇳 Sénégal</option>
+                                    <option value="cote-ivoire">🇨🇮 Côte d'Ivoire</option>
+                                    <option value="mali">🇲🇱 Mali</option>
+                                    <option value="nigeria">🇳🇬 Nigeria</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Ville</label>
+                                <select class="form-select">
+                                    <option value="">Ville</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="upload-area">
+                            <div class="upload-icon">📷</div>
+                            <p>Ajouter des photos</p>
+                            <small>Jusqu'à 5 photos</small>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-title">💰 Paiement à la livraison</div>
+                            <div class="info-text">L'acheteur paiera uniquement à la réception du produit</div>
+                        </div>
+                        <button class="btn-primary">➕ Publier l'annonce</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="favoris-screen" class="screen">
+                <div class="screen-content">
+                    <h2>Mes favoris</h2>
+                    <p>Vos annonces favorites apparaîtront ici...</p>
+                </div>
+            </div>
+
+            <div id="profil-screen" class="screen">
+                <div class="screen-content">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <h3>Mamadou Diallo</h3>
+                        <p>Dakar, 🇸🇳 Sénégal</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">12</div>
+                                <div class="stat-label">Annonces</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">4.8</div>
+                                <div class="stat-label">Note</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">156</div>
+                                <div class="stat-label">Ventes</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <span class="menu-icon">👤</span>
+                            <span>Mes informations</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-icon">📝</span>
+                            <span>Mes annonces</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-icon">💬</span>
+                            <span>Messages</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-icon">🔔</span>
+                            <span>Notifications</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-icon">⚙️</span>
+                            <span>Paramètres</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-icon">🚪</span>
+                            <span>Déconnexion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation Inférieure -->
+        <nav class="bottom-nav">
+            <button class="nav-button active" onclick="showScreen('accueil')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Accueil</span>
+            </button>
+            <button class="nav-button" onclick="showScreen('recherche')">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-label">Recherche</span>
+            </button>
+            <button class="nav-button" onclick="showScreen('publier')">
+                <span class="nav-icon publish">➕</span>
+                <span class="nav-label">Publier</span>
+            </button>
+            <button class="nav-button" onclick="showScreen('favoris')">
+                <span class="nav-icon">❤️</span>
+                <span class="nav-label">Favoris</span>
+            </button>
+            <button class="nav-button" onclick="showScreen('profil')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profil</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- PWA Service Worker -->
+    <script>
+        // Enregistrement du Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('✅ Service Worker enregistré:', registration.scope);
+                        
+                        // Vérifier les mises à jour
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // Nouvelle version disponible
+                                    showUpdateNotification();
+                                }
+                            });
+                        });
+                    })
+                    .catch((error) => {
+                        console.error('❌ Erreur Service Worker:', error);
+                    });
+            });
+        }
+
+        // Notification de mise à jour
+        function showUpdateNotification() {
+            if (confirm('🔄 Une nouvelle version d\'AfricaBonCoin est disponible. Recharger maintenant ?')) {
+                window.location.reload();
+            }
+        }
+
+        // Gestion de l'installation PWA
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('📱 PWA installable détectée');
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Afficher le bouton d'installation après 3 secondes
+            setTimeout(() => {
+                showInstallPrompt();
+            }, 3000);
+        });
+
+        function showInstallPrompt() {
+            if (deferredPrompt) {
+                const installBanner = document.createElement('div');
+                installBanner.innerHTML = `
+                    <div style="
+                        position: fixed;
+                        bottom: 90px;
+                        left: 1rem;
+                        right: 1rem;
+                        background: linear-gradient(135deg, #ea580c, #dc2626);
+                        color: white;
+                        padding: 1rem;
+                        border-radius: 12px;
+                        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                        z-index: 1000;
+                        text-align: center;
+                        animation: slideUp 0.3s ease-out;
+                    ">
+                        <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                            📱 Installer AfricaBonCoin
+                        </div>
+                        <div style="font-size: 0.9rem; margin-bottom: 1rem; opacity: 0.9;">
+                            Accès rapide depuis votre écran d'accueil
+                        </div>
+                        <div>
+                            <button onclick="installPWA()" style="
+                                background: white;
+                                color: #ea580c;
+                                border: none;
+                                padding: 0.75rem 1.5rem;
+                                border-radius: 8px;
+                                font-weight: 600;
+                                margin-right: 0.5rem;
+                                cursor: pointer;
+                            ">
+                                ✅ Installer
+                            </button>
+                            <button onclick="dismissInstall()" style="
+                                background: transparent;
+                                color: white;
+                                border: 1px solid white;
+                                padding: 0.75rem 1rem;
+                                border-radius: 8px;
+                                cursor: pointer;
+                            ">
+                                Plus tard
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(installBanner);
+                window.installBanner = installBanner;
+            }
+        }
+
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('✅ PWA installée !');
+                        showNotification('🎉 AfricaBonCoin installé avec succès !');
+                    }
+                    deferredPrompt = null;
+                    dismissInstall();
+                });
+            }
+        }
+
+        function dismissInstall() {
+            if (window.installBanner) {
+                document.body.removeChild(window.installBanner);
+                window.installBanner = null;
+            }
+        }
+
+        // Détection de l'installation
+        window.addEventListener('appinstalled', (evt) => {
+            console.log('🎉 PWA installée depuis l\'événement appinstalled');
+            showNotification('🌍 Bienvenue dans AfricaBonCoin !');
+        });
+
+        // Gestion du mode hors ligne
+        window.addEventListener('online', () => {
+            showNotification('🌐 Connexion rétablie');
+        });
+
+        window.addEventListener('offline', () => {
+            showNotification('📴 Mode hors ligne activé', 'info');
+        });
+    </script>
 </body>
 </html>
